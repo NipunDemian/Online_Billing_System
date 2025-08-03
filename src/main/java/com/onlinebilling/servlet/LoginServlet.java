@@ -30,13 +30,10 @@ public class LoginServlet extends HttpServlet {
         if ("admin".equals(username) && "admin123".equals(password)) {
             HttpSession session = req.getSession();
             session.setAttribute("user", username);
-            resp.sendRedirect("dashboard"); // Replace with actual path if different
+            resp.sendRedirect("dashboard");
         } else {
-            // On failure, stay on same page with error
-            req.setAttribute("error", "Invalid credentials");
+            req.setAttribute("error", "Invalid username or password");
             req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, resp);
-
         }
     }
-
 }

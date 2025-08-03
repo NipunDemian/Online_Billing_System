@@ -45,12 +45,13 @@
                     </form>
                     <%
                         String error = (String) request.getAttribute("error");
-                        if (error != null) {
+                        if (error != null && !error.isEmpty()) {
                     %>
                     <p style="color:red;"><%= error %></p>
                     <%
                         }
                     %>
+
                 </div>
             </div>
         </div>
