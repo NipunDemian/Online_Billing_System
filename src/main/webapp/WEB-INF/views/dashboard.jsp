@@ -96,8 +96,8 @@
     <div class="menu">
         <a href="#">Manage Customer</a>
         <div class="submenu">
-            <a href="${pageContext.request.contextPath}/add-customer" class="nav-link">Add New Customer</a>
-            <a href="${pageContext.request.contextPath}/list-customers" class="nav-link">View All Customers</a>
+            <a href="addCustomer">Add Customer</a>
+            <a href="listCustomers">View Customers</a>
             <a href="#">Edit Customer</a>
             <a href="#">Remove Customer</a>
         </div>

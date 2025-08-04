@@ -7,22 +7,46 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" %>
 <html>
-<head><title>Add Customer</title></head>
+<head>
+    <title>Add New Customer</title>
+    <link rel="stylesheet" href="styles/bootstrap.min.css" />
+</head>
 <body>
-<h2>Add New Customer</h2>
+<div class="container mt-5">
+    <h2>Add New Customer</h2>
+    <form action="customer" method="post">
+        <!-- Hidden field to specify action -->
+        <input type="hidden" name="action" value="add" />
 
-<form method="post" action="add-customer">
-    Account Number: <input type="text" name="accountNumber" required><br>
-    Name: <input type="text" name="name" required><br>
-    Address: <input type="text" name="address" required><br>
-    Telephone: <input type="text" name="telephone" pattern="\\d{10}" required><br>
-    Units Consumed: <input type="number" name="unitsConsumed" min="0" required><br>
-    <input type="submit" value="Add Customer">
-</form>
+        <div class="mb-3">
+            <label for="accountNumber" class="form-label">Account Number</label>
+            <input type="text" class="form-control" id="accountNumber" name="accountNumber" required>
+        </div>
 
-<% if (request.getAttribute("error") != null) { %>
-<p style="color:red;"><%= request.getAttribute("error") %></p>
-<% } %>
+        <div class="mb-3">
+            <label for="name" class="form-label">Customer Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="address" class="form-label">Address</label>
+            <input type="text" class="form-control" id="address" name="address" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="telephone" class="form-label">Telephone</label>
+            <input type="text" class="form-control" id="telephone" name="telephone" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="units" class="form-label">Units Consumed</label>
+            <input type="number" class="form-control" id="units" name="unitsConsumed" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Customer</button>
+    </form>
+</div>
 </body>
 </html>
+
 
