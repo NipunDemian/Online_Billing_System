@@ -1,7 +1,7 @@
 package com.onlinebilling.persistance.dao;
 
 import com.onlinebilling.business.customer.model.Customer;
-import com.onlinebilling.persistence.util.DBConnectionManager;
+import com.onlinebilling.persistance.util.DBConnectionManager;
 
 import java.sql.*;
 import java.util.ArrayList;

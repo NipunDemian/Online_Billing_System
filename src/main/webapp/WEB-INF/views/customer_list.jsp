@@ -5,9 +5,9 @@
   Time: 10:22 PM
   To change this template use File | Settings | File Templates.
 --%>
-<%@ page import="com.onlinebilling.model.Customer" %>
+<%@ page import="com.onlinebilling.business.customer.model.Customer" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.onlinebilling.dao.CustomerDAO" %>
+<%@ page import="com.onlinebilling.persistance.dao.CustomerDAO" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>

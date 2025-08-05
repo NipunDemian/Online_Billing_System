@@ -1,4 +1,4 @@
-package com.onlinebilling.persistence.util;
+package com.onlinebilling.persistance.util;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
