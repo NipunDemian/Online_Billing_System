@@ -7,7 +7,16 @@ public class CustomerDTO {
     private String telephone;
     private int unitsConsumed;
 
-    // Getters and Setters
+    public CustomerDTO() {}
+
+    public CustomerDTO(String accountNumber, String name, String address, String telephone, int unitsConsumed) {
+        this.accountNumber = accountNumber;
+        this.name = name;
+        this.address = address;
+        this.telephone = telephone;
+        this.unitsConsumed = unitsConsumed;
+    }
+
     public String getAccountNumber() {
         return accountNumber;
     }
@@ -47,5 +56,4 @@ public class CustomerDTO {
     public void setUnitsConsumed(int unitsConsumed) {
         this.unitsConsumed = unitsConsumed;
     }
-
 }

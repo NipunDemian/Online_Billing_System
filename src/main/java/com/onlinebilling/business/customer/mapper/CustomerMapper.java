@@ -4,23 +4,26 @@ import com.onlinebilling.business.customer.dto.CustomerDTO;
 import com.onlinebilling.business.customer.model.Customer;
 
 public class CustomerMapper {
+
     public static Customer toModel(CustomerDTO dto) {
-        Customer model = new Customer();
-        model.setAccountNumber(dto.getAccountNumber());
-        model.setName(dto.getName());
-        model.setAddress(dto.getAddress());
-        model.setTelephone(dto.getTelephone());
-        model.setUnitsConsumed(dto.getUnitsConsumed());
-        return model;
+        if (dto == null) return null;
+        return new Customer(
+                dto.getAccountNumber(),
+                dto.getName(),
+                dto.getAddress(),
+                dto.getTelephone(),
+                dto.getUnitsConsumed()
+        );
     }
 
     public static CustomerDTO toDTO(Customer model) {
-        CustomerDTO dto = new CustomerDTO();
-        dto.setAccountNumber(model.getAccountNumber());
-        dto.setName(model.getName());
-        dto.setAddress(model.getAddress());
-        dto.setTelephone(model.getTelephone());
-        dto.setUnitsConsumed(model.getUnitsConsumed());
-        return dto;
+        if (model == null) return null;
+        return new CustomerDTO(
+                model.getAccountNumber(),
+                model.getName(),
+                model.getAddress(),
+                model.getTelephone(),
+                model.getUnitsConsumed()
+        );
     }
 }

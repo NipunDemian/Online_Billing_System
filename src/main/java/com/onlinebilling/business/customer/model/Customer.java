@@ -7,11 +7,8 @@ public class Customer {
     private String telephone;
     private int unitsConsumed;
 
-    // Default constructor
-    public Customer() {
-    }
+    public Customer() {}
 
-    // Full constructor
     public Customer(String accountNumber, String name, String address, String telephone, int unitsConsumed) {
         this.accountNumber = accountNumber;
         this.name = name;
@@ -20,7 +17,6 @@ public class Customer {
         this.unitsConsumed = unitsConsumed;
     }
 
-    // Getters and Setters
     public String getAccountNumber() {
         return accountNumber;
     }
@@ -61,14 +57,9 @@ public class Customer {
         this.unitsConsumed = unitsConsumed;
     }
 
-    @Override
-    public String toString() {
-        return "Customer{" +
-                "accountNumber=" + accountNumber +
-                ", name='" + name + '\'' +
-                ", address='" + address + '\'' +
-                ", telephone='" + telephone + '\'' +
-                ", unitsConsumed=" + unitsConsumed +
-                '}';
+    // Example business logic
+    public boolean isHighUsage() {
+        return unitsConsumed > 100;
     }
 }
+
