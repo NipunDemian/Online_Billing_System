@@ -24,24 +24,22 @@ public class CustomerDAO {
         return instance;
     }
 
-    public boolean addCustomer(Customer customer) {
+    public void addCustomer(Customer customer) {
         String sql = "INSERT INTO customers (account_number, name, address, telephone, units_consumed) VALUES (?, ?, ?, ?, ?)";
-        try (Connection conn = DBConnectionManager.getInstance().getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
 
+        try (Connection connection = DBConnectionManager.getInstance().getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setString(1, customer.getAccountNumber());
             ps.setString(2, customer.getName());
             ps.setString(3, customer.getAddress());
             ps.setString(4, customer.getTelephone());
             ps.setInt(5, customer.getUnitsConsumed());
-
-            return ps.executeUpdate() > 0;
-
+            ps.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
         }
     }
+
 
     public List<Customer> getAllCustomers() {
         List<Customer> customers = new ArrayList<>();

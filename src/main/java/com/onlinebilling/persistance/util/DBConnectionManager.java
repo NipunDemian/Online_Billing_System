@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 public class DBConnectionManager {
     private static DBConnectionManager instance;
-    private Connection connection;
+    private final Connection connection;
 
     private DBConnectionManager() throws SQLException {
         try {

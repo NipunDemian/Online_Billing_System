@@ -6,14 +6,16 @@
   To change this template use File | Settings | File Templates.
 --%>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.onlinebilling.business.User.model.User" %>
 <%@ page session="true" %>
 <%
-    String username = (String) session.getAttribute("user");
-    if (username == null) {
-        response.sendRedirect("login");
+    User loggedInUser = (User) session.getAttribute("user");
+    if (loggedInUser == null) {
+        response.sendRedirect("/WEB-INF/views/login.jsp");
         return;
     }
 %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -116,7 +118,7 @@
     <div class="header">
         <h5>Dashboard</h5>
         <div>
-            <span>Welcome, <strong><%= username %></strong></span>
+            <span>Welcome, <strong><%= loggedInUser.getUsername() %></strong></span>
             <a href="logout" class="btn btn-sm btn-outline-secondary ms-2">Logout</a>
         </div>
     </div>

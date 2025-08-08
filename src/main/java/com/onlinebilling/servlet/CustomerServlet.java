@@ -2,6 +2,7 @@ package com.onlinebilling.servlet;
 
 import com.onlinebilling.persistance.dao.CustomerDAO;
 import com.onlinebilling.business.customer.model.Customer;
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
@@ -9,55 +10,51 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(urlPatterns = {"/addCustomer", "/listCustomers"})
+@WebServlet("/customer")
 public class CustomerServlet extends HttpServlet {
+    public CustomerDAO customerDAO;
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+    public void init() {
+        customerDAO = CustomerDAO.getInstance();
+    }
+
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String action = request.getParameter("action");
 
-        String path = req.getServletPath();
-
-        if ("/addCustomer".equals(path)) {
-            // Forward to form
-            req.getRequestDispatcher("/WEB-INF/views/customer_new.jsp").forward(req, resp);
-
-        } else if ("/listCustomers".equals(path)) {
-            // Get list and forward to list page
-            List<Customer> customers = CustomerDAO.getInstance().getAllCustomers();
-            req.setAttribute("customerList", customers);
-            req.getRequestDispatcher("/WEB-INF/views/customer_list.jsp").forward(req, resp);
+        if ("new".equals(action)) {
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/views/customer_new.jsp");
+            dispatcher.forward(request, response);
+        } else {
+            // List customers
+            List<Customer> customers = customerDAO.getAllCustomers();
+            request.setAttribute("customers", customers);
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/views/customer_list.jsp");
+            dispatcher.forward(request, response);
         }
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp)
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String accountNumber = request.getParameter("accountNumber");
+        String name = request.getParameter("name");
+        String address = request.getParameter("address");
+        String telephone = request.getParameter("telephone");
+        int unitsConsumed = Integer.parseInt(request.getParameter("unitsConsumed"));
 
-        String path = req.getServletPath();
+        Customer customer = new Customer();
+        customer.setAccountNumber(accountNumber);
+        customer.setName(name);
+        customer.setAddress(address);
+        customer.setTelephone(telephone);
+        customer.setUnitsConsumed(unitsConsumed);
 
-        if ("/addCustomer".equals(path)) {
-            try {
-                String accNum = req.getParameter("accountNumber");
-                String name = req.getParameter("name");
-                String address = req.getParameter("address");
-                String telephone = req.getParameter("telephone");
-                int units = Integer.parseInt(req.getParameter("unitsConsumed"));
-
-                Customer customer = new Customer(accNum, name, address, telephone, units);
-                boolean success = CustomerDAO.getInstance().addCustomer(customer);
-
-                if (success) {
-                    resp.sendRedirect("listCustomers");
-                } else {
-                    req.setAttribute("error", "Failed to add customer.");
-                    req.getRequestDispatcher("/WEB-INF/views/customer_new.jsp").forward(req, resp);
-                }
-
-            } catch (NumberFormatException e) {
-                req.setAttribute("error", "Invalid input!");
-                req.getRequestDispatcher("/WEB-INF/views/customer_new.jsp").forward(req, resp);
-            }
-        }
+        customerDAO.addCustomer(customer);
+        response.sendRedirect(request.getContextPath() + "/customer");
     }
 }
+
