@@ -40,6 +40,8 @@ public class CustomerServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String action = request.getParameter("action");
+
         String accountNumber = request.getParameter("accountNumber");
         String name = request.getParameter("name");
         String address = request.getParameter("address");
@@ -53,8 +55,14 @@ public class CustomerServlet extends HttpServlet {
         customer.setTelephone(telephone);
         customer.setUnitsConsumed(unitsConsumed);
 
-        customerDAO.addCustomer(customer);
-        response.sendRedirect(request.getContextPath() + "/customer");
+        if ("new".equals(action)){
+            customerDAO.addCustomer(customer);
+        }
+        else if("edit".equals(action)){
+            customerDAO.addCustomer(customer);
+        }
+
+        response.sendRedirect(request.getContextPath() + "/Customer");
     }
 }
 
