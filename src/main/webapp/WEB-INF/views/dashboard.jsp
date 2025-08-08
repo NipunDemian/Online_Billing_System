@@ -98,10 +98,9 @@
     <div class="menu">
         <a href="#">Manage Customer</a>
         <div class="submenu">
-            <a href="addCustomer">Add Customer</a>
-            <a href="listCustomers">View Customers</a>
-            <a href="#">Edit Customer</a>
-            <a href="#">Remove Customer</a>
+            <a href="Customer?action=new">Add Customer</a>
+            <a href="Customer">View Customers</a>
+            <a href="Customer?action=new">Edit Customer</a>
         </div>
     </div>
     <div class="menu">

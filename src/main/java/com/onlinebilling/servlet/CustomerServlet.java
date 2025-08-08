@@ -10,7 +10,7 @@ import jakarta.servlet.http.*;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/customer")
+@WebServlet("/Customer")
 public class CustomerServlet extends HttpServlet {
     public CustomerDAO customerDAO;
 

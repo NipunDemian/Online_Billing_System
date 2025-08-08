@@ -14,7 +14,7 @@
 <body>
 <div class="container mt-5">
     <h2>Add New Customer</h2>
-    <form action="${pageContext.request.contextPath}/customer" method="post">
+    <form action="Customer" method="post">
         <div class="form-group">
             <label>Account Number</label>
             <input type="text" name="accountNumber" class="form-control" required>
