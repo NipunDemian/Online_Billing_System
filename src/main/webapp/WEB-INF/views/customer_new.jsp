@@ -9,7 +9,7 @@
 <html>
 <head>
     <title>Add New Customer</title>
-    <link rel="stylesheet" href="styles/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body>
 <div class="container mt-5">
@@ -29,7 +29,11 @@
         </div>
         <div class="form-group">
             <label>Telephone</label>
-            <input type="text" name="telephone" class="form-control" required>
+            <input type="text" name="telephone" class="form-control" pattern="\d{10}" title="Enter 10 digit phone number" required>
+<%--            <c:if test="${not empty errorMessage}">--%>
+<%--                <div class="alert alert-danger">${errorMessage}</div>--%>
+<%--            </c:if>--%>
+
         </div>
         <div class="form-group">
             <label>Units Consumed</label>

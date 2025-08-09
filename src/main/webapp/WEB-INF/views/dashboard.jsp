@@ -100,7 +100,7 @@
         <div class="submenu">
             <a href="Customer?action=new">Add Customer</a>
             <a href="Customer">View Customers</a>
-            <a href="Customer?action=new">Edit Customer</a>
+            <a href="Customer?action=edit">Edit Customer</a>
         </div>
     </div>
     <div class="menu">

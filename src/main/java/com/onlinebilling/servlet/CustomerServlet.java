@@ -1,5 +1,6 @@
 package com.onlinebilling.servlet;
 
+import com.onlinebilling.business.customer.service.CustomerService;
 import com.onlinebilling.persistance.dao.CustomerDAO;
 import com.onlinebilling.business.customer.model.Customer;
 import jakarta.servlet.RequestDispatcher;
@@ -13,9 +14,11 @@ import java.util.List;
 @WebServlet("/Customer")
 public class CustomerServlet extends HttpServlet {
     public CustomerDAO customerDAO;
+    private CustomerService customerService;
 
     @Override
     public void init() {
+        customerService = new CustomerService();
         customerDAO = CustomerDAO.getInstance();
     }
 
@@ -28,7 +31,10 @@ public class CustomerServlet extends HttpServlet {
         if ("new".equals(action)) {
             RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/views/customer_new.jsp");
             dispatcher.forward(request, response);
-        } else {
+        } else if ("edit".equals(action)) {
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/views/customer_edit.jsp");
+            dispatcher.forward(request, response);
+        }else {
             // List customers
             List<Customer> customers = customerDAO.getAllCustomers();
             request.setAttribute("customers", customers);
@@ -57,12 +63,22 @@ public class CustomerServlet extends HttpServlet {
 
         if ("new".equals(action)){
             customerDAO.addCustomer(customer);
+            customerService.addCustomer(customer); // ✅ use service
         }
         else if("edit".equals(action)){
             customerDAO.addCustomer(customer);
+            customerService.addCustomer(customer); // ✅ use service
         }
 
-        response.sendRedirect(request.getContextPath() + "/Customer");
+        try {
+            customerService.addCustomer(customer);
+            response.sendRedirect(request.getContextPath() + "/Customer");
+        } catch (IllegalArgumentException e) {
+            request.setAttribute("errorMessage", e.getMessage());
+            RequestDispatcher dispatcher = request.getRequestDispatcher("/WEB-INF/views/customer_new.jsp");
+            dispatcher.forward(request, response);
+        }
+        //response.sendRedirect(request.getContextPath() + "/Customer");
     }
 }
 
