@@ -1,22 +1,70 @@
-<!DOCTYPE web-app PUBLIC
- "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
- "http://java.sun.com/dtd/web-app_2_3.dtd" >
-
-<!--<web-app>-->
-<!--  <display-name>Archetype Created Web Application</display-name>-->
-<!--</web-app>-->
+<?xml version="1.0" encoding="UTF-8"?>
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
          version="6.0">
-<!--    <servlet>-->
-<!--        <servlet-name>LoginServlet</servlet-name>-->
-<!--        <servlet-class>com.onlinebilling.servlet.LoginServlet</servlet-class>-->
-<!--    </servlet>-->
-<!--    <servlet-mapping>-->
-<!--        <servlet-name>LoginServlet</servlet-name>-->
-<!--        <url-pattern>/login</url-pattern>-->
-<!--    </servlet-mapping>-->
-
+    
+    <display-name>Online Billing System</display-name>
+    
+    <!-- Global Error Handler Configuration -->
+    <error-page>
+        <location>/errorHandler</location>
+    </error-page>
+    
+    <!-- Specific Error Code Mappings -->
+    <error-page>
+        <error-code>400</error-code>
+        <location>/errorHandler</location>
+    </error-page>
+    <error-page>
+        <error-code>403</error-code>
+        <location>/errorHandler</location>
+    </error-page>
+    <error-page>
+        <error-code>404</error-code>
+        <location>/errorHandler</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/errorHandler</location>
+    </error-page>
+    
+    <!-- Exception Type Mappings -->
+    <error-page>
+        <exception-type>jakarta.servlet.ServletException</exception-type>
+        <location>/errorHandler</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.io.IOException</exception-type>
+        <location>/errorHandler</location>
+    </error-page>
+    <error-page>
+        <exception-type>com.onlinebilling.exception.ApplicationException</exception-type>
+        <location>/errorHandler</location>
+    </error-page>
+    
+    <!-- Global Exception Handler Servlet -->
+    <servlet>
+        <servlet-name>GlobalExceptionHandler</servlet-name>
+        <servlet-class>com.onlinebilling.servlet.GlobalExceptionHandler</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>GlobalExceptionHandler</servlet-name>
+        <url-pattern>/errorHandler</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Other servlet configurations -->
+    <!-- Uncomment and update these as needed -->
+    <!--
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>com.onlinebilling.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/login</url-pattern>
+    </servlet-mapping>
+    -->
+    
 </web-app>
 

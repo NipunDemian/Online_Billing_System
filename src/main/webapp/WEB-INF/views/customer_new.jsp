@@ -14,6 +14,20 @@
 <body>
 <div class="container mt-5">
     <h2>Add New Customer</h2>
+    <c:if test="${not empty errorMessage}">
+<%--    <div class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">--%>
+<%--        <svg class="bi flex-shrink-0 me-2" width="24" height="24" role="img" aria-label="Danger:"><use xlink:href="#exclamation-triangle-fill"/></svg>--%>
+<%--        <div>--%>
+<%--               --%>
+<%--                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>--%>
+<%--        </div>--%>
+<%--    </div>--%>
+        <div class="alert alert-success alert-dismissible fade show" role="alert" id="myAlert">
+                ${errorMessage}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </c:if>
+
     <form action="Customer?action=new" method="post">
         <div class="form-group">
             <label>Account Number</label>
@@ -29,15 +43,12 @@
         </div>
         <div class="form-group">
             <label>Telephone</label>
-            <input type="text" name="telephone" class="form-control" pattern="\d{10}" title="Enter 10 digit phone number" required>
-<%--            <c:if test="${not empty errorMessage}">--%>
-<%--                <div class="alert alert-danger">${errorMessage}</div>--%>
-<%--            </c:if>--%>
+            <input type="text" name="telephone" class="form-control" required>
 
         </div>
         <div class="form-group">
-            <label>Units Consumed</label>
-            <input type="number" name="unitsConsumed" class="form-control" required>
+            <label>Email</label>
+            <input type="email" name="email" class="form-control" required>
         </div>
         <button type="submit" class="btn btn-primary">Add Customer</button>
     </form>
@@ -47,3 +58,14 @@
 </html>
 
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var myAlert = document.getElementById('myAlert');
+        if (myAlert) {
+            setTimeout(function() {
+                var bsAlert = bootstrap.Alert.getOrCreateInstance(myAlert);
+                bsAlert.close();
+            }, 3000); // 3000 milliseconds = 3 seconds
+        }
+    });
+</script>

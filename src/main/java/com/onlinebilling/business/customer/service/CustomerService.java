@@ -14,6 +14,14 @@ public class CustomerService {
 
     public void addCustomer(Customer customer) {
         // Example: Validation before saving
+        if (customer.getEmail() == null || customer.getEmail().trim().isEmpty()) {
+            throw new IllegalArgumentException("Email is required");
+        }
+        String email = customer.getEmail().trim();
+        // Basic email format check
+        if (!email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$")) {
+            throw new IllegalArgumentException("Invalid email address");
+        }
         if (customer.getUnitsConsumed() < 0) {
             throw new IllegalArgumentException("Units consumed cannot be negative");
         }

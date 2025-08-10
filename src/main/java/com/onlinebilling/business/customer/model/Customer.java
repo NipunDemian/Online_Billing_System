@@ -1,20 +1,35 @@
 package com.onlinebilling.business.customer.model;
 
+import java.sql.Timestamp;
+
 public class Customer {
+    private int id;
     private String accountNumber;
     private String name;
     private String address;
     private String telephone;
+    private String email;
     private int unitsConsumed;
+    private String createdBy;
+    private Timestamp createdDate;
 
     public Customer() {}
 
-    public Customer(String accountNumber, String name, String address, String telephone, int unitsConsumed) {
+    public Customer(int id,String accountNumber, String name, String address, String telephone, int unitsConsumed) {
+        this.id=id;
         this.accountNumber = accountNumber;
         this.name = name;
         this.address = address;
         this.telephone = telephone;
         this.unitsConsumed = unitsConsumed;
+    }
+
+    public int getID() {
+        return id;
+    }
+
+    public void setID(int id) {
+        this.id = id;
     }
 
     public String getAccountNumber() {
@@ -49,6 +64,14 @@ public class Customer {
         this.telephone = telephone;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public int getUnitsConsumed() {
         return unitsConsumed;
     }
@@ -60,6 +83,22 @@ public class Customer {
     // Example business logic
     public boolean isHighUsage() {
         return unitsConsumed > 100;
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public Timestamp getCreatedDate() {
+        return createdDate;
+    }
+
+    public void setCreatedDate(Timestamp createdDate) {
+        this.createdDate = createdDate;
     }
 }
 

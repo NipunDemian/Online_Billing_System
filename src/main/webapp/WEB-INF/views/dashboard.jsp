@@ -85,14 +85,14 @@
             <a href="#">Add Book</a>
             <a href="#">Edit Book Details</a>
             <a href="#">Remove Books</a>
+            <a href="BookCategory">Book Category</a>
         </div>
     </div>
     <div class="menu">
         <a href="#">Manage User</a>
         <div class="submenu">
-            <a href="#">Add User</a>
-            <a href="#">Edit User</a>
-            <a href="#">Remove User</a>
+            <a href="User?action=new">Add User</a>
+            <a href="User">View Users</a>
         </div>
     </div>
     <div class="menu">
@@ -100,7 +100,6 @@
         <div class="submenu">
             <a href="Customer?action=new">Add Customer</a>
             <a href="Customer">View Customers</a>
-            <a href="Customer?action=edit">Edit Customer</a>
         </div>
     </div>
     <div class="menu">

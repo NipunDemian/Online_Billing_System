@@ -8,6 +8,7 @@ public class CustomerMapper {
     public static Customer toModel(CustomerDTO dto) {
         if (dto == null) return null;
         return new Customer(
+                dto.getID(),
                 dto.getAccountNumber(),
                 dto.getName(),
                 dto.getAddress(),
@@ -19,6 +20,7 @@ public class CustomerMapper {
     public static CustomerDTO toDTO(Customer model) {
         if (model == null) return null;
         return new CustomerDTO(
+                model.getID(),
                 model.getAccountNumber(),
                 model.getName(),
                 model.getAddress(),
