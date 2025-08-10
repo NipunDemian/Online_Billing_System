@@ -1,0 +1,43 @@
+package com.onlinebilling.business.inventory.service;
+
+import com.onlinebilling.business.inventory.dto.BookCategoryDTO;
+import com.onlinebilling.business.inventory.mapper.BookCategoryMapper;
+import com.onlinebilling.business.inventory.model.BookCategory;
+import com.onlinebilling.persistance.dao.BookCategoryDAO;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class BookCategoryService {
+
+    private static BookCategoryService instance;
+    private final BookCategoryDAO dao;
+
+    private BookCategoryService() {
+        this.dao = BookCategoryDAO.getInstance();
+    }
+
+    public static synchronized BookCategoryService getInstance() {
+        if (instance == null) instance = new BookCategoryService();
+        return instance;
+    }
+
+    public List<BookCategoryDTO> getAllCategories() {
+        List<BookCategory> entities = dao.getAllCategories();
+        List<BookCategoryDTO> dtos = new ArrayList<>();
+        for (BookCategory e : entities) {
+            dtos.add(BookCategoryMapper.toDto(e));
+        }
+        return dtos;
+    }
+
+    public void addCategory(String name, String createdBy) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Category name is required");
+        }
+        if (createdBy == null || createdBy.trim().isEmpty()) {
+            throw new IllegalArgumentException("CreatedBy is required");
+        }
+        dao.addCategory(name.trim(), createdBy.trim());
+    }
+}
