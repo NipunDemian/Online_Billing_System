@@ -1,0 +1,47 @@
+<%-- Common toast include. Use request attributes 'toastType' and 'toastMessage'.
+     If 'error' is present, it will fallback to a danger toast. --%>
+<%
+    String toastTypeInc = (String) request.getAttribute("toastType");
+    String toastMessageInc = (String) request.getAttribute("toastMessage");
+    // Fallback to session-scoped toasts (useful across redirects)
+    if ((toastMessageInc == null || toastMessageInc.isEmpty())) {
+        jakarta.servlet.http.HttpSession _s = request.getSession(false);
+        if (_s != null) {
+            Object st = _s.getAttribute("toastType");
+            Object sm = _s.getAttribute("toastMessage");
+            if (sm != null) {
+                toastTypeInc = st != null ? st.toString() : "info";
+                toastMessageInc = sm.toString();
+                // Clear after read so it shows once
+                _s.removeAttribute("toastType");
+                _s.removeAttribute("toastMessage");
+            }
+        }
+    }
+    if ((toastMessageInc == null || toastMessageInc.isEmpty())) {
+        String err = (String) request.getAttribute("error");
+        if (err != null && !err.isEmpty()) {
+            toastTypeInc = "danger";
+            toastMessageInc = err;
+        }
+    }
+%>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1080;">
+    <% if (toastMessageInc != null && !toastMessageInc.isEmpty()) { %>
+    <div id="liveToast" class="toast align-items-center text-bg-<%= ("danger".equals(toastTypeInc)||"warning".equals(toastTypeInc)||"info".equals(toastTypeInc)||"success".equals(toastTypeInc))?toastTypeInc:"primary" %> border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body"><%= toastMessageInc %></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+    <% } %>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var el = document.getElementById('liveToast');
+        if (el && typeof bootstrap !== 'undefined') {
+            var toast = new bootstrap.Toast(el, { delay: 3000 });
+            toast.show();
+        }
+    });
+</script>

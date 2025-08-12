@@ -11,7 +11,7 @@
 <%
     User loggedInUser = (User) session.getAttribute("user");
     if (loggedInUser == null) {
-        response.sendRedirect("/WEB-INF/views/login.jsp");
+        response.sendRedirect(request.getContextPath() + "/login.jsp");
         return;
     }
 %>
@@ -29,106 +29,29 @@
             min-height: 100vh;
             flex-direction: column;
         }
-        .sidebar {
-            height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 250px;
-            background-color: #343a40;
-            padding-top: 20px;
-            color: white;
-        }
-        .sidebar a {
-            color: white;
-            padding: 10px 20px;
-            display: block;
-            text-decoration: none;
-        }
-        .sidebar a:hover {
-            background-color: #495057;
-        }
         .main-content {
             margin-left: 250px;
             padding: 20px;
             flex: 1;
         }
-        .header {
-            background-color: #f8f9fa;
-            padding: 10px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #dee2e6;
-        }
-        .footer {
-            background-color: #f8f9fa;
-            padding: 10px;
-            text-align: center;
-            border-top: 1px solid #dee2e6;
-        }
-        .submenu {
-            padding-left: 30px;
-            display: none;
-        }
-        .menu:hover .submenu {
-            display: block;
-        }
     </style>
 </head>
 <body>
-<div class="sidebar">
-    <h4 class="text-center"> Pahana Edu</h4>
-    <div class="menu">
-        <a href="#">Manage Inventory</a>
-        <div class="submenu">
-            <a href="Books">Book</a>
-            <a href="BookCategory">Book Category</a>
-        </div>
-    </div>
-    <div class="menu">
-        <a href="#">Manage User</a>
-        <div class="submenu">
-            <a href="User?action=new">Add User</a>
-            <a href="User">View Users</a>
-        </div>
-    </div>
-    <div class="menu">
-        <a href="#">Manage Customer</a>
-        <div class="submenu">
-            <a href="Customer?action=new">Add Customer</a>
-            <a href="Customer">View Customers</a>
-        </div>
-    </div>
-    <div class="menu">
-        <a href="#">Reports</a>
-        <div class="submenu">
-            <a href="#">Sales Report</a>
-            <a href="#">Inventory Report</a>
-            <a href="#">Customer Report</a>
-        </div>
-    </div>
-</div>
+<%@ include file="includes/sidebar.jspf" %>
 
 <div class="main-content">
-    <div class="header">
-        <h5>Dashboard</h5>
-        <div>
-            <span>Welcome, <strong><%= loggedInUser.getUsername() %></strong></span>
-            <a href="logout" class="btn btn-sm btn-outline-secondary ms-2">Logout</a>
-        </div>
-    </div>
+    <%@ include file="includes/navbar.jspf" %>
 
     <div class="content mt-4">
+        <%@ include file="includes/toast.jspf" %>
         <h3>Welcome to the Online Billing System Dashboard</h3>
         <p>Select an option from the sidebar to get started.</p>
     </div>
 
-    <div class="footer mt-auto">
-        &copy; 2025 Pahana Edu. All rights reserved.
-    </div>
+    <%@ include file="includes/footer.jspf" %>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
 

@@ -27,6 +27,37 @@ public class CustomerDAO {
     }
 
     /**
+     * Find a customer by telephone or email (case-insensitive for email).
+     * Returns the first match if multiple exist.
+     */
+    public Customer findByPhoneOrEmail(String query) {
+        if (query == null || query.trim().isEmpty()) {
+            throw new IllegalArgumentException("Search query cannot be null or empty");
+        }
+        String sql = "SELECT * FROM customers WHERE (IsDeleted = 0 OR IsDeleted IS NULL) AND (telephone = ? OR LOWER(email) = LOWER(?)) LIMIT 1";
+        try (Connection conn = DBConnectionManager.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, query.trim());
+            ps.setString(2, query.trim());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Customer customer = new Customer();
+                    customer.setAccountNumber(rs.getString("account_number"));
+                    customer.setName(rs.getString("name"));
+                    customer.setAddress(rs.getString("address"));
+                    customer.setTelephone(rs.getString("telephone"));
+                    try { customer.setEmail(rs.getString("email")); } catch (SQLException ignore) {}
+                    customer.setUnitsConsumed(rs.getInt("units_consumed"));
+                    return customer;
+                }
+            }
+            return null;
+        } catch (SQLException e) {
+            throw new DataAccessException("Error searching customer by phone/email: " + query, e);
+        }
+    }
+
+    /**
      * Adds a new customer to the database.
      *
      * @param customer the customer to add

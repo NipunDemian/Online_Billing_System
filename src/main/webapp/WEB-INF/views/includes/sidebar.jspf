@@ -1,0 +1,78 @@
+<style>
+    .sidebar {
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 250px;
+        background-color: #343a40;
+        padding-top: 20px;
+        color: #ffffff;
+        overflow-y: auto;
+    }
+    .sidebar a {
+        color: #ffffff;
+        padding: 10px 20px;
+        display: block;
+        text-decoration: none;
+    }
+    .sidebar a:hover { background-color: #495057; }
+    .menu .submenu { padding-left: 30px; display: none; }
+    .menu:hover .submenu { display: block; }
+    .header {
+        background-color: #f8f9fa;
+        padding: 10px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #dee2e6;
+    }
+    .footer {
+        background-color: #f8f9fa;
+        padding: 10px;
+        text-align: center;
+        border-top: 1px solid #dee2e6;
+    }
+    /* Ensure main content offsets the fixed sidebar */
+    .main-content { margin-left: 250px; }
+</style>
+<div class="sidebar">
+    <h4 class="text-center">📚 Pahana Edu</h4>
+    <div class="menu">
+        <a href="#">Manage Inventory</a>
+        <div class="submenu">
+            <a href="Books"> Book</a>
+            <a href="BookCategory">Book Category</a>
+            <a href="Sales">Sales</a>
+        </div>
+    </div>
+    <div class="menu">
+        <a href="#">Manage User</a>
+        <div class="submenu">
+            <a href="User?action=new">Add User</a>
+            <a href="User">View Users</a>
+        </div>
+    </div>
+    <div class="menu">
+        <a href="#">Manage Customer</a>
+        <div class="submenu">
+            <a href="Customer?action=new">Add Customer</a>
+            <a href="Customer">View Customers</a>
+        </div>
+    </div>
+    <div class="menu">
+        <a href="#">Invoice</a>
+        <div class="submenu">
+            <a href="Sales">Create Invoice</a>
+            <a href="Sales#customer-section">Customer Availability Check</a>
+        </div>
+    </div>
+    <div class="menu">
+        <a href="#">Reports</a>
+        <div class="submenu">
+            <a href="#">Sales Report</a>
+            <a href="#">Inventory Report</a>
+            <a href="#">Customer Report</a>
+        </div>
+    </div>
+</div>

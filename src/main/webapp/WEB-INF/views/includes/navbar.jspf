@@ -1,0 +1,18 @@
+<%
+    // Use uniquely named local to avoid collisions when included in pages that also declare variables
+    String __navUsername = "";
+    Object __navUserObj = session.getAttribute("user");
+    if (__navUserObj instanceof com.onlinebilling.business.User.model.User) {
+        com.onlinebilling.business.User.model.User __navUser = (com.onlinebilling.business.User.model.User) __navUserObj;
+        if (__navUser.getUsername() != null) {
+            __navUsername = __navUser.getUsername();
+        }
+    }
+%>
+<div class="header">
+<%--    <h5>Dashboard</h5>--%>
+    <div>
+        <span>Welcome, <strong><%= __navUsername %></strong></span>
+        <a href="logout" class="btn btn-sm btn-outline-secondary ms-2">Logout</a>
+    </div>
+</div>
