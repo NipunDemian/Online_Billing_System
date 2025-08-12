@@ -78,13 +78,11 @@
 </head>
 <body>
 <div class="sidebar">
-    <h4 class="text-center">📚 Pahana Edu</h4>
+    <h4 class="text-center"> Pahana Edu</h4>
     <div class="menu">
         <a href="#">Manage Inventory</a>
         <div class="submenu">
-            <a href="#">Add Book</a>
-            <a href="#">Edit Book Details</a>
-            <a href="#">Remove Books</a>
+            <a href="Books">Book</a>
             <a href="BookCategory">Book Category</a>
         </div>
     </div>

@@ -16,53 +16,72 @@
     <title>User List</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        .container { max-width: 1000px; }
+        body { display: flex; min-height: 100vh; flex-direction: column; }
+        .sidebar { height: 100vh; position: fixed; top: 0; left: 0; width: 250px; background-color: #343a40; padding-top: 20px; color: white; }
+        .sidebar a { color: white; padding: 10px 20px; display: block; text-decoration: none; }
+        .sidebar a:hover { background-color: #495057; }
+        .submenu { padding-left: 30px; display: none; }
+        .menu:hover .submenu { display: block; }
+        .main-content { margin-left: 250px; padding: 20px; flex: 1; }
+        .header { background-color: #f8f9fa; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dee2e6; }
+        .footer { background-color: #f8f9fa; padding: 10px; text-align: center; border-top: 1px solid #dee2e6; }
+        .content-container { max-width: 1100px; }
         code { font-size: 0.9em; }
     </style>
 </head>
 <body class="bg-light">
-<div class="container mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h3>Users</h3>
-        <a href="<%= request.getContextPath() %>/User?action=new" class="btn btn-primary">+ New User</a>
+<%@ include file="includes/sidebar.jspf" %>
+
+<div class="main-content">
+    <%@ include file="includes/navbar.jspf" %>
+
+    <div class="content mt-4">
+        <div class="content-container mx-auto">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3>Users</h3>
+                <a href="<%= request.getContextPath() %>/User?action=new" class="btn btn-primary">+ New User</a>
+            </div>
+
+            <table class="table table-striped table-hover bg-white shadow-sm">
+                <thead class="table-light">
+                    <tr>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Created By</th>
+                        <th>Created Date</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                <%
+                    List<User> users = (List<User>) request.getAttribute("users");
+                    if (users != null && !users.isEmpty()) {
+                        for (User u : users) {
+                %>
+                    <tr>
+                        <td><%= u.getUsername() %></td>
+                        <td><span class="badge bg-secondary"><%= u.getRole() %></span></td>
+                        <td><%= u.getCreatedBy() != null ? u.getCreatedBy() : "-" %></td>
+                        <td><%= u.getCreatedDate() != null ? u.getCreatedDate() : "-" %></td>
+                        <td class="text-end">
+                            <!-- Edit wiring can be added later -->
+                            <button class="btn btn-sm btn-danger" onclick="showDeleteModal('<%= u.getUsername() %>')">Delete</button>
+                        </td>
+                    </tr>
+                <%
+                        }
+                    } else {
+                %>
+                    <tr><td colspan="5" class="text-center text-muted">No users found.</td></tr>
+                <%
+                    }
+                %>
+                </tbody>
+            </table>
+        </div>
     </div>
 
-    <table class="table table-striped table-hover bg-white shadow-sm">
-        <thead class="table-light">
-            <tr>
-                <th>Username</th>
-                <th>Role</th>
-                <th>Created By</th>
-                <th>Created Date</th>
-                <th class="text-end">Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        <%
-            List<User> users = (List<User>) request.getAttribute("users");
-            if (users != null && !users.isEmpty()) {
-                for (User u : users) {
-        %>
-            <tr>
-                <td><%= u.getUsername() %></td>
-                <td><span class="badge bg-secondary"><%= u.getRole() %></span></td>
-                <td><%= u.getCreatedBy() != null ? u.getCreatedBy() : "-" %></td>
-                <td><%= u.getCreatedDate() != null ? u.getCreatedDate() : "-" %></td>
-                <td class="text-end">
-                    <!-- Edit wiring can be added later -->
-                    <button class="btn btn-sm btn-danger" onclick="showDeleteModal('<%= u.getUsername() %>')">Delete</button>
-                </td>
-            </tr>
-        <%
-                }
-            } else {
-        %>
-            <tr><td colspan="5" class="text-center text-muted">No users found.</td></tr>
-        <%
-            }
-        %>
-        </tbody>
-    </table>
+    <%@ include file="includes/footer.jspf" %>
 </div>
 
 <!-- Confirm Modal -->

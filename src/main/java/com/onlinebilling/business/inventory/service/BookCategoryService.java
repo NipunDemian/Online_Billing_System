@@ -40,4 +40,21 @@ public class BookCategoryService {
         }
         dao.addCategory(name.trim(), createdBy.trim());
     }
+
+    public void updateCategory(int id, String name) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Invalid category id");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Category name is required");
+        }
+        dao.updateCategory(id, name.trim());
+    }
+
+    public void deleteCategory(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Invalid category id");
+        }
+        dao.deleteCategory(id);
+    }
 }

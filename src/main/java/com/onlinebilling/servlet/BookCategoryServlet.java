@@ -66,6 +66,37 @@ public class BookCategoryServlet extends HttpServlet {
                 rd.forward(req, resp);
                 return;
             }
+        } else if ("update".equalsIgnoreCase(action)) {
+            String idStr = req.getParameter("id");
+            String name = req.getParameter("name");
+            try {
+                int id = Integer.parseInt(idStr);
+                categoryService.updateCategory(id, name);
+                resp.sendRedirect(req.getContextPath() + "/BookCategory");
+                return;
+            } catch (Exception e) {
+                req.setAttribute("error", e.getMessage());
+                List<BookCategoryDTO> categories = categoryService.getAllCategories();
+                req.setAttribute("categories", categories);
+                RequestDispatcher rd = req.getRequestDispatcher("/WEB-INF/views/book_category.jsp");
+                rd.forward(req, resp);
+                return;
+            }
+        } else if ("delete".equalsIgnoreCase(action)) {
+            String idStr = req.getParameter("id");
+            try {
+                int id = Integer.parseInt(idStr);
+                categoryService.deleteCategory(id);
+                resp.sendRedirect(req.getContextPath() + "/BookCategory");
+                return;
+            } catch (Exception e) {
+                req.setAttribute("error", e.getMessage());
+                List<BookCategoryDTO> categories = categoryService.getAllCategories();
+                req.setAttribute("categories", categories);
+                RequestDispatcher rd = req.getRequestDispatcher("/WEB-INF/views/book_category.jsp");
+                rd.forward(req, resp);
+                return;
+            }
         }
         resp.sendRedirect(req.getContextPath() + "/BookCategory");
     }

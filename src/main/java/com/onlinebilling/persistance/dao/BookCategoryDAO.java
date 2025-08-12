@@ -65,4 +65,57 @@ public class BookCategoryDAO {
             throw new DataAccessException("Error accessing data: Error adding book category", e);
         }
     }
+
+    public void updateCategory(int id, String name) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Invalid category id");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Category name cannot be empty");
+        }
+
+        String duplicateCheckSql = "SELECT 1 FROM bookCategory WHERE LOWER(name) = LOWER(?) AND id <> ?";
+        String updateSql = "UPDATE bookCategory SET name = ? WHERE id = ?";
+        try (Connection conn = DBConnectionManager.getInstance().getConnection()) {
+            // Check duplicate by name excluding current id
+            try (PreparedStatement chk = conn.prepareStatement(duplicateCheckSql)) {
+                chk.setString(1, name.trim());
+                chk.setInt(2, id);
+                try (ResultSet rs = chk.executeQuery()) {
+                    if (rs.next()) {
+                        throw new ValidationException("Duplicate category name", "A category with this name already exists.");
+                    }
+                }
+            }
+
+            try (PreparedStatement ps = conn.prepareStatement(updateSql)) {
+                ps.setString(1, name.trim());
+                ps.setInt(2, id);
+                int updated = ps.executeUpdate();
+                if (updated == 0) {
+                    throw new DataAccessException("No category found to update with id: " + id);
+                }
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error updating book category", e);
+        }
+    }
+
+    public void deleteCategory(int id) {
+        if (id <= 0) {
+            throw new IllegalArgumentException("Invalid category id");
+        }
+
+        String deleteSql = "DELETE FROM bookCategory WHERE id = ?";
+        try (Connection conn = DBConnectionManager.getInstance().getConnection();
+             PreparedStatement ps = conn.prepareStatement(deleteSql)) {
+            ps.setInt(1, id);
+            int deleted = ps.executeUpdate();
+            if (deleted == 0) {
+                throw new DataAccessException("No category found to delete with id: " + id);
+            }
+        } catch (SQLException e) {
+            throw new DataAccessException("Error deleting book category", e);
+        }
+    }
 }
