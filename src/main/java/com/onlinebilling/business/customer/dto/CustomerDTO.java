@@ -8,7 +8,7 @@ public class CustomerDTO {
     private String telephone;
     private int unitsConsumed;
 
-    public CustomerDTO() {}
+//    public CustomerDTO() {}
 
     public CustomerDTO(int id,String accountNumber, String name, String address, String telephone, int unitsConsumed) {
         this.id = id;
