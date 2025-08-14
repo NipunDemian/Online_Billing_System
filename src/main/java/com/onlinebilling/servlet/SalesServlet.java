@@ -203,13 +203,17 @@ public class SalesServlet extends HttpServlet {
             bookDAO.updateQuantity(it.getBookId(), newQty);
         }
 
-        // Prepare bill view
+        // Prepare bill view: use a snapshot so clearing the session cart won't affect the bill
+        Cart billSnapshot = new Cart();
+        for (CartItem it : cart.getItems()) {
+            billSnapshot.addOrUpdate(it.getBookId(), it.getTitle(), it.getUnitPrice(), it.getUnitCost(), it.getQuantity());
+        }
         req.setAttribute("orderId", orderId);
         req.setAttribute("orderTotal", cart.getTotal());
-        req.setAttribute("billCart", cart);
+        req.setAttribute("billCart", billSnapshot);
         req.setAttribute("billCustomer", customer);
 
-        // Clear cart
+        // Clear session state after creating the snapshot
         cart.clear();
         session.removeAttribute("saleCustomer");
 

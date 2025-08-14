@@ -11,11 +11,12 @@ public class DBConnectionManager {
     private DBConnectionManager() throws SQLException {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");  // MySQL 8+ driver
-            connection = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/pahanaedu", // your DB name
-                    "root",     // your WAMP MySQL username (default is "root")
-                    ""          // password (WAMP default is empty)
-            );
+            String url = System.getenv().getOrDefault(
+                    "OB_DB_URL",
+                    "jdbc:mysql://127.0.0.1:3306/pahanaedu?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&connectionTimeZone=UTC&characterEncoding=UTF-8&connectTimeout=5000&socketTimeout=5000");
+            String user = System.getenv().getOrDefault("OB_DB_USER", "root");
+            String pass = System.getenv().getOrDefault("OB_DB_PASS", "");
+            connection = DriverManager.getConnection(url, user, pass);
         } catch (ClassNotFoundException ex) {
             throw new RuntimeException("MySQL JDBC Driver not found", ex);
         }

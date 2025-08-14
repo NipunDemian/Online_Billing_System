@@ -69,24 +69,13 @@ public class CustomerDAO {
             throw new IllegalArgumentException("Customer cannot be null");
         }
 
+        // account_number is now an AUTO INCREMENT column managed by the DB.
+        // Do NOT insert a value for account_number; let the DB generate it.
         // Insert units_consumed explicitly to avoid relying on DB defaults
-        // Also persist audit fields created_by and created_date
-        String sql = "INSERT INTO customers (account_number, name, address, telephone, email, units_consumed, CreatedBy, CreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        // Also persist audit fields CreatedBy and CreatedDate
+        String sql = "INSERT INTO customers (name, address, telephone, email, units_consumed, CreatedBy, CreatedDate) VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection connection = DBConnectionManager.getInstance().getConnection()) {
-            // Pre-check for duplicate account number to give a user-friendly 400 error
-            String checkSql = "SELECT 1 FROM customers WHERE account_number = ?";
-            try (PreparedStatement check = connection.prepareStatement(checkSql)) {
-                check.setString(1, customer.getAccountNumber());
-                try (ResultSet rs = check.executeQuery()) {
-                    if (rs.next()) {
-                        throw new ValidationException(
-                                "Duplicate account number",
-                                "A customer with this account number already exists.");
-                    }
-                }
-            }
-
             // Pre-check for duplicate telephone
             String checkTelSql = "SELECT 1 FROM customers WHERE telephone = ?";
             try (PreparedStatement checkTel = connection.prepareStatement(checkTelSql)) {
@@ -113,22 +102,29 @@ public class CustomerDAO {
                 }
             }
 
-            try (PreparedStatement ps = connection.prepareStatement(sql)) {
-                ps.setString(1, customer.getAccountNumber());
-                ps.setString(2, customer.getName());
-                ps.setString(3, customer.getAddress());
-                ps.setString(4, customer.getTelephone());
-                ps.setString(5, customer.getEmail());
+            // Insert customer without specifying account_number; retrieve generated key
+            try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setString(1, customer.getName());
+                ps.setString(2, customer.getAddress());
+                ps.setString(3, customer.getTelephone());
+                ps.setString(4, customer.getEmail());
                 // For new customers, unitsConsumed will be 0 unless set elsewhere
-                ps.setInt(6, customer.getUnitsConsumed());
-                ps.setString(7, customer.getCreatedBy());
+                ps.setInt(5, customer.getUnitsConsumed());
+                ps.setString(6, customer.getCreatedBy());
                 Timestamp createdTs = customer.getCreatedDate() != null ? customer.getCreatedDate() : new Timestamp(System.currentTimeMillis());
-                ps.setTimestamp(8, createdTs);
+                ps.setTimestamp(7, createdTs);
 
                 int affectedRows = ps.executeUpdate();
 
                 if (affectedRows == 0) {
                     throw new DataAccessException("Creating customer failed, no rows affected.");
+                }
+
+                try (ResultSet rs = ps.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        // Store generated account_number back into the object as String for compatibility
+                        customer.setAccountNumber(String.valueOf(rs.getInt(1)));
+                    }
                 }
             }
 
@@ -136,9 +132,7 @@ public class CustomerDAO {
             // Handle race conditions or DB-enforced uniqueness
             if ("23000".equals(e.getSQLState()) && e.getMessage() != null && e.getMessage().contains("Duplicate entry")) {
                 String msg = e.getMessage();
-                if (msg.contains("account_number")) {
-                    throw new ValidationException("Duplicate account number", "A customer with this account number already exists.");
-                } else if (msg.contains("telephone")) {
+                if (msg.contains("telephone")) {
                     throw new ValidationException("Duplicate telephone", "A customer with this contact number already exists.");
                 } else if (msg.contains("email")) {
                     throw new ValidationException("Duplicate email", "A customer with this email already exists.");

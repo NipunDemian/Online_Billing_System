@@ -43,7 +43,6 @@
         <div class="submenu">
             <a href="Books"> Book</a>
             <a href="BookCategory">Book Category</a>
-            <a href="Sales">Sales</a>
         </div>
     </div>
     <div class="menu">
@@ -64,15 +63,16 @@
         <a href="#">Invoice</a>
         <div class="submenu">
             <a href="Sales">Create Invoice</a>
-            <a href="Sales#customer-section">Customer Availability Check</a>
         </div>
     </div>
     <div class="menu">
-        <a href="#">Reports</a>
+        <a href="Reports">Reports</a>
         <div class="submenu">
-            <a href="#">Sales Report</a>
-            <a href="#">Inventory Report</a>
-            <a href="#">Customer Report</a>
+            <a href="Reports?view=summary">Sales Summary</a>
+            <a href="Reports?view=item">Sales by Item</a>
+            <a href="Reports?view=customer">Sales by Customer</a>
+            <a href="Reports?view=profit">Profitability by Item</a>
+            <a href="Reports?view=inventory">Inventory Report</a>
         </div>
     </div>
 </div>

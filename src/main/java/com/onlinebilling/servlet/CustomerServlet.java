@@ -69,14 +69,12 @@ public class CustomerServlet extends HttpServlet {
             throws ServletException, IOException {
         String action = request.getParameter("action");
 
-        String accountNumber = request.getParameter("accountNumber");
         String name = request.getParameter("name");
         String address = request.getParameter("address");
         String telephone = request.getParameter("telephone");
         String email = request.getParameter("email");
 
         Customer customer = new Customer();
-        customer.setAccountNumber(accountNumber);
         customer.setName(name);
         customer.setAddress(address);
         customer.setTelephone(telephone);
@@ -103,7 +101,7 @@ public class CustomerServlet extends HttpServlet {
             }
         }
         else if("edit".equals(action)){
-           // customerDAO.addCustomer(customer);
+            // customerDAO.addCustomer(customer);
             // Only allow updating units on edit
             try {
                 String unitsStr = request.getParameter("unitsConsumed");
