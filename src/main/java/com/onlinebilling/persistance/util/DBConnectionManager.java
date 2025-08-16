@@ -1,6 +1,7 @@
 package com.onlinebilling.persistance.util;
 
 import java.io.InputStream;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -29,8 +30,8 @@ public class DBConnectionManager {
 
             Class.forName(driver); // Ensure driver loaded
             connection = DriverManager.getConnection(url, user, pass);
-        } catch (ClassNotFoundException ex) {
-            throw new RuntimeException("JDBC Driver not found", ex);
+        } catch (ClassNotFoundException | IOException ex) {
+            throw new RuntimeException("Failed to initialize database connection (driver/properties)", ex);
         }
     }
 

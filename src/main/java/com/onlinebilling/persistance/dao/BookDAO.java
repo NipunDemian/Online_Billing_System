@@ -1,6 +1,6 @@
 package com.onlinebilling.persistance.dao;
 
-import com.onlinebilling.business.inventory.model.Book;
+import com.onlinebilling.business.book.model.Book;
 import com.onlinebilling.exception.DataAccessException;
 import com.onlinebilling.exception.ValidationException;
 import com.onlinebilling.persistance.util.DBConnectionManager;

@@ -1,7 +1,7 @@
-package com.onlinebilling.business.inventory.mapper;
+package com.onlinebilling.business.book.mapper;
 
-import com.onlinebilling.business.inventory.dto.BookDTO;
-import com.onlinebilling.business.inventory.model.Book;
+import com.onlinebilling.business.book.dto.BookDTO;
+import com.onlinebilling.business.book.model.Book;
 
 public class BookMapper {
     private BookMapper() {}

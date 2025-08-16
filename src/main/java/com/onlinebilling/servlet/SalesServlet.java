@@ -2,7 +2,7 @@ package com.onlinebilling.servlet;
 
 import com.onlinebilling.business.User.model.User;
 import com.onlinebilling.business.customer.model.Customer;
-import com.onlinebilling.business.inventory.model.Book;
+import com.onlinebilling.business.book.model.Book;
 import com.onlinebilling.business.sales.model.Cart;
 import com.onlinebilling.business.sales.model.CartItem;
 import com.onlinebilling.business.sales.model.SalesOrder;

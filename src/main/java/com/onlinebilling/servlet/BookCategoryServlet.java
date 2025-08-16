@@ -1,7 +1,7 @@
 package com.onlinebilling.servlet;
 
-import com.onlinebilling.business.inventory.dto.BookCategoryDTO;
-import com.onlinebilling.business.inventory.service.BookCategoryService;
+import com.onlinebilling.business.bookcategory.dto.BookCategoryDTO;
+import com.onlinebilling.business.bookcategory.service.BookCategoryService;
 import com.onlinebilling.business.User.model.User;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;

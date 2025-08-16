@@ -1,8 +1,8 @@
-package com.onlinebilling.business.inventory.service;
+package com.onlinebilling.business.bookcategory.service;
 
-import com.onlinebilling.business.inventory.dto.BookCategoryDTO;
-import com.onlinebilling.business.inventory.mapper.BookCategoryMapper;
-import com.onlinebilling.business.inventory.model.BookCategory;
+import com.onlinebilling.business.bookcategory.dto.BookCategoryDTO;
+import com.onlinebilling.business.bookcategory.mapper.BookCategoryMapper;
+import com.onlinebilling.business.bookcategory.model.BookCategory;
 import com.onlinebilling.persistance.dao.BookCategoryDAO;
 
 import java.util.ArrayList;

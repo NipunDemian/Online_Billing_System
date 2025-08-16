@@ -1,11 +1,9 @@
-package com.onlinebilling.business.inventory.service;
+package com.onlinebilling.business.book.service;
 
-import com.onlinebilling.business.inventory.dto.BookDTO;
-import com.onlinebilling.business.inventory.mapper.BookMapper;
-import com.onlinebilling.business.inventory.model.Book;
-import com.onlinebilling.business.inventory.dto.BookCategoryDTO;
-import com.onlinebilling.business.inventory.mapper.BookCategoryMapper;
-import com.onlinebilling.business.inventory.model.BookCategory;
+import com.onlinebilling.business.book.dto.BookDTO;
+import com.onlinebilling.business.book.mapper.BookMapper;
+import com.onlinebilling.business.book.model.Book;
+import com.onlinebilling.business.bookcategory.model.BookCategory;
 import com.onlinebilling.persistance.dao.BookDAO;
 import com.onlinebilling.persistance.dao.BookCategoryDAO;
 
@@ -31,7 +29,6 @@ public class BookService {
 
     public List<BookDTO> getAllBooks() {
         List<Book> entities = bookDAO.getAllBooks();
-        // Build categoryId -> name map to avoid N+1
         Map<Integer, String> catMap = new HashMap<>();
         for (BookCategory c : categoryDAO.getAllCategories()) {
             catMap.put(c.getId(), c.getName());
@@ -40,15 +37,6 @@ public class BookService {
         for (Book e : entities) {
             String catName = catMap.getOrDefault(e.getCategoryId(), "");
             dtos.add(BookMapper.toDto(e, catName));
-        }
-        return dtos;
-    }
-
-    public List<BookCategoryDTO> getAllCategories() {
-        List<BookCategory> entities = categoryDAO.getAllCategories();
-        List<BookCategoryDTO> dtos = new ArrayList<>();
-        for (BookCategory e : entities) {
-            dtos.add(BookCategoryMapper.toDto(e));
         }
         return dtos;
     }

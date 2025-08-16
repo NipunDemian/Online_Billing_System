@@ -1,9 +1,10 @@
 package com.onlinebilling.servlet;
 
 import com.onlinebilling.business.User.model.User;
-import com.onlinebilling.business.inventory.dto.BookCategoryDTO;
-import com.onlinebilling.business.inventory.dto.BookDTO;
-import com.onlinebilling.business.inventory.service.BookService;
+import com.onlinebilling.business.bookcategory.dto.BookCategoryDTO;
+import com.onlinebilling.business.book.dto.BookDTO;
+import com.onlinebilling.business.book.service.BookService;
+import com.onlinebilling.business.bookcategory.service.BookCategoryService;
 import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,16 +20,18 @@ import java.util.List;
 public class BookServlet extends HttpServlet {
 
     private BookService bookService;
+    private BookCategoryService categoryService;
 
     @Override
     public void init() throws ServletException {
         this.bookService = BookService.getInstance();
+        this.categoryService = BookCategoryService.getInstance();
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         List<BookDTO> books = bookService.getAllBooks();
-        List<BookCategoryDTO> categories = bookService.getAllCategories();
+        List<BookCategoryDTO> categories = categoryService.getAllCategories();
         req.setAttribute("books", books);
         req.setAttribute("categories", categories);
         RequestDispatcher rd = req.getRequestDispatcher("/WEB-INF/views/books.jsp");
@@ -107,7 +110,7 @@ public class BookServlet extends HttpServlet {
         }
         // On error, re-render list
         List<BookDTO> books = bookService.getAllBooks();
-        List<BookCategoryDTO> categories = bookService.getAllCategories();
+        List<BookCategoryDTO> categories = categoryService.getAllCategories();
         req.setAttribute("books", books);
         req.setAttribute("categories", categories);
         RequestDispatcher rd = req.getRequestDispatcher("/WEB-INF/views/books.jsp");

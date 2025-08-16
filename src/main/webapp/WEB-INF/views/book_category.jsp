@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="java.util.List" %>
-<%@ page import="com.onlinebilling.business.inventory.dto.BookCategoryDTO" %>
+<%@ page import="com.onlinebilling.business.bookcategory.dto.BookCategoryDTO" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
