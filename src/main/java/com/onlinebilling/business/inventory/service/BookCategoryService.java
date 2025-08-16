@@ -24,11 +24,11 @@ public class BookCategoryService {
 
     public List<BookCategoryDTO> getAllCategories() {
         List<BookCategory> entities = dao.getAllCategories();
-        List<BookCategoryDTO> dtos = new ArrayList<>();
+        List<BookCategoryDTO> bookcategory = new ArrayList<>();
         for (BookCategory e : entities) {
-            dtos.add(BookCategoryMapper.toDto(e));
+            bookcategory.add(BookCategoryMapper.toDto(e));
         }
-        return dtos;
+        return bookcategory;
     }
 
     public void addCategory(String name, String createdBy) {

@@ -42,7 +42,7 @@ public class BookCategoryServlet extends HttpServlet {
                 if (name == null || name.trim().isEmpty()) {
                     throw new IllegalArgumentException("Category name is required");
                 }
-                // Resolve CreatedBy from session user
+
                 HttpSession session = req.getSession(false);
                 String createdBy = "system";
                 if (session != null) {
