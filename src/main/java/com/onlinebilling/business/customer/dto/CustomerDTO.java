@@ -1,31 +1,24 @@
 package com.onlinebilling.business.customer.dto;
 
 public class CustomerDTO {
-    private int id;
     private String accountNumber;
     private String name;
     private String address;
     private String telephone;
+    private String email;
     private int unitsConsumed;
 
-//    public CustomerDTO() {}
+    public CustomerDTO() {}
 
-    public CustomerDTO(int id,String accountNumber, String name, String address, String telephone, int unitsConsumed) {
-        this.id = id;
+    public CustomerDTO(String accountNumber, String name, String address, String telephone, String email, int unitsConsumed) {
         this.accountNumber = accountNumber;
         this.name = name;
         this.address = address;
         this.telephone = telephone;
+        this.email = email;
         this.unitsConsumed = unitsConsumed;
     }
 
-    public int getID() {
-        return id;
-    }
-
-    public void setID(int id) {
-        this.id = id;
-    }
     public String getAccountNumber() {
         return accountNumber;
     }
@@ -56,6 +49,14 @@ public class CustomerDTO {
 
     public void setTelephone(String telephone) {
         this.telephone = telephone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public int getUnitsConsumed() {

@@ -1,4 +1,4 @@
-package com.onlinebilling.business.inventory.model;
+package com.onlinebilling.business.book.model;
 
 public class Book {
     private int id;

@@ -1,8 +1,8 @@
-package com.onlinebilling.business.inventory.service;
+package com.onlinebilling.business.bookcategory.service;
 
-import com.onlinebilling.business.inventory.dto.BookCategoryDTO;
-import com.onlinebilling.business.inventory.mapper.BookCategoryMapper;
-import com.onlinebilling.business.inventory.model.BookCategory;
+import com.onlinebilling.business.bookcategory.dto.BookCategoryDTO;
+import com.onlinebilling.business.bookcategory.mapper.BookCategoryMapper;
+import com.onlinebilling.business.bookcategory.model.BookCategory;
 import com.onlinebilling.persistance.dao.BookCategoryDAO;
 
 import java.util.ArrayList;
@@ -24,11 +24,11 @@ public class BookCategoryService {
 
     public List<BookCategoryDTO> getAllCategories() {
         List<BookCategory> entities = dao.getAllCategories();
-        List<BookCategoryDTO> dtos = new ArrayList<>();
+        List<BookCategoryDTO> bookcategory = new ArrayList<>();
         for (BookCategory e : entities) {
-            dtos.add(BookCategoryMapper.toDto(e));
+            bookcategory.add(BookCategoryMapper.toDto(e));
         }
-        return dtos;
+        return bookcategory;
     }
 
     public void addCategory(String name, String createdBy) {

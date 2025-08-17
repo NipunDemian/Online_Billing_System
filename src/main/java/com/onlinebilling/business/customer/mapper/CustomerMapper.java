@@ -7,24 +7,24 @@ public class CustomerMapper {
 
     public static Customer toModel(CustomerDTO dto) {
         if (dto == null) return null;
-        return new Customer(
-                dto.getID(),
-                dto.getAccountNumber(),
-                dto.getName(),
-                dto.getAddress(),
-                dto.getTelephone(),
-                dto.getUnitsConsumed()
-        );
+        Customer m = new Customer();
+        m.setAccountNumber(dto.getAccountNumber());
+        m.setName(dto.getName());
+        m.setAddress(dto.getAddress());
+        m.setTelephone(dto.getTelephone());
+        m.setEmail(dto.getEmail());
+        m.setUnitsConsumed(dto.getUnitsConsumed());
+        return m;
     }
 
     public static CustomerDTO toDTO(Customer model) {
         if (model == null) return null;
         return new CustomerDTO(
-                model.getID(),
                 model.getAccountNumber(),
                 model.getName(),
                 model.getAddress(),
                 model.getTelephone(),
+                model.getEmail(),
                 model.getUnitsConsumed()
         );
     }

@@ -1,4 +1,4 @@
-package com.onlinebilling.business.inventory.dto;
+package com.onlinebilling.business.bookcategory.dto;
 
 public class BookCategoryDTO {
     private int id;

@@ -2,11 +2,12 @@ package com.onlinebilling.servlet;
 
 import com.onlinebilling.business.User.model.User;
 import com.onlinebilling.business.customer.model.Customer;
-import com.onlinebilling.business.inventory.model.Book;
+import com.onlinebilling.business.book.model.Book;
 import com.onlinebilling.business.sales.model.Cart;
 import com.onlinebilling.business.sales.model.CartItem;
 import com.onlinebilling.business.sales.model.SalesOrder;
 import com.onlinebilling.business.sales.model.SalesOrderItem;
+import com.onlinebilling.business.sales.service.SalesService;
 import com.onlinebilling.persistance.dao.BookDAO;
 import com.onlinebilling.persistance.dao.CustomerDAO;
 import com.onlinebilling.persistance.dao.SalesOrderDAO;
@@ -29,6 +30,7 @@ public class SalesServlet extends HttpServlet {
     private CustomerDAO customerDAO;
     private SalesOrderDAO salesOrderDAO;
     private SalesOrderItemDAO salesOrderItemDAO;
+    private SalesService salesService;
 
     @Override
     public void init() throws ServletException {
@@ -36,6 +38,7 @@ public class SalesServlet extends HttpServlet {
         this.customerDAO = CustomerDAO.getInstance();
         this.salesOrderDAO = SalesOrderDAO.getInstance();
         this.salesOrderItemDAO = SalesOrderItemDAO.getInstance();
+        this.salesService = SalesService.getInstance();
     }
 
     @Override
@@ -174,42 +177,24 @@ public class SalesServlet extends HttpServlet {
             forwardSales(req, resp);
             return;
         }
-        // Persist order
-        SalesOrder order = new SalesOrder();
-        order.setCustomerAccountNumber(customer.getAccountNumber() != null ? customer.getAccountNumber() : customer.getTelephone());
-        order.setTotalAmount(cart.getTotal());
-        order.setCreatedAt(new Timestamp(System.currentTimeMillis()));
         String createdBy = "system";
         Object u = session.getAttribute("user");
         if (u instanceof User && ((User) u).getUsername() != null) {
             createdBy = ((User) u).getUsername();
         }
-        order.setCreatedBy(createdBy);
-        int orderId = salesOrderDAO.insert(order);
+        int orderId = salesService.createOrderFromCart(customer, cart, createdBy);
 
-        // Persist items and reduce stock
+        // Prepare bill view: use a snapshot so clearing the session cart won't affect the bill
+        Cart billSnapshot = new Cart();
         for (CartItem it : cart.getItems()) {
-            SalesOrderItem soi = new SalesOrderItem();
-            soi.setSalesOrderId(orderId);
-            soi.setBookId(it.getBookId());
-            soi.setQuantity(it.getQuantity());
-            soi.setUnitPrice(it.getUnitPrice());
-            soi.setUnitCost(it.getUnitCost());
-            soi.setLineTotal(it.getLineTotal());
-            salesOrderItemDAO.insert(soi);
-            // reduce stock
-            Book bNow = bookDAO.findById(it.getBookId());
-            int newQty = Math.max(0, bNow.getQuantity() - it.getQuantity());
-            bookDAO.updateQuantity(it.getBookId(), newQty);
+            billSnapshot.addOrUpdate(it.getBookId(), it.getTitle(), it.getUnitPrice(), it.getUnitCost(), it.getQuantity());
         }
-
-        // Prepare bill view
         req.setAttribute("orderId", orderId);
         req.setAttribute("orderTotal", cart.getTotal());
-        req.setAttribute("billCart", cart);
+        req.setAttribute("billCart", billSnapshot);
         req.setAttribute("billCustomer", customer);
 
-        // Clear cart
+        // Clear session state after creating the snapshot
         cart.clear();
         session.removeAttribute("saleCustomer");
 

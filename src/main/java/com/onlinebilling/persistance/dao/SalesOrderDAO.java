@@ -15,7 +15,7 @@ public class SalesOrderDAO {
     }
 
     public int insert(SalesOrder order) {
-        String sql = "INSERT INTO sales_order (customer_account_number, total_amount, created_at, created_by) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO sales_order (account_number, total_amount, created_at, created_by) VALUES (?, ?, ?, ?)";
         try (Connection conn = DBConnectionManager.getInstance().getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setString(1, order.getCustomerAccountNumber());
