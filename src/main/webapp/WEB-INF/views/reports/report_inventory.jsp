@@ -7,7 +7,7 @@
     <style>.main-content{margin-left:250px}</style>
 </head>
 <body>
-<jsp:include page="/WEB-INF/views/includes/sidebar.jspf" />
+<%@ include file="../includes/sidebar.jspf" %>
 <div class="container-fluid main-content py-4">
     <h3 class="mb-3">Inventory Report</h3>
     <form class="row g-3" method="get" action="Reports">

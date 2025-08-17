@@ -10,8 +10,8 @@
     </style>
 </head>
 <body>
-<jsp:include page="/WEB-INF/views/includes/sidebar.jspf" />
-<jsp:include page="/WEB-INF/views/includes/navbar.jspf" />
+<%@ include file="includes/sidebar.jspf" %>
+<%@ include file="includes/navbar.jspf" %>
 <div class="container-fluid main-content py-4">
     <div class="d-flex align-items-center justify-content-between mb-3">
         <h3 class="mb-0">Reports</h3>
