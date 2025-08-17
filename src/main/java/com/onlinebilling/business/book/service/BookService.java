@@ -41,17 +41,17 @@ public class BookService {
         return dtos;
     }
 
-    public void addBook(String title, String author, int categoryId, int quantity, String createdBy) {
-        bookDAO.addBook(title, author, categoryId, quantity, createdBy);
-    }
+//    public void addBook(String title, String author, int categoryId, int quantity, String createdBy) {
+//        bookDAO.addBook(title, author, categoryId, quantity, createdBy);
+//    }
 
     public void addBook(String title, String author, int categoryId, int quantity, double unitCost, double sellingPrice, String createdBy) {
         bookDAO.addBook(title, author, categoryId, quantity, unitCost, sellingPrice, createdBy);
     }
 
-    public void updateQuantity(int id, int quantity) {
-        bookDAO.updateQuantity(id, quantity);
-    }
+//    public void updateQuantity(int id, int quantity) {
+//        bookDAO.updateQuantity(id, quantity);
+//    }
 
     public void updateQuantityAndSellingPrice(int id, int quantity, double sellingPrice) {
         bookDAO.updateQuantityAndSellingPrice(id, quantity, sellingPrice);

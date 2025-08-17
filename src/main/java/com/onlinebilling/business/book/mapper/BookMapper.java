@@ -19,17 +19,17 @@ public class BookMapper {
                 entity.getSellingPrice()
         );
     }
-
-    public static Book toEntity(BookDTO dto) {
-        if (dto == null) return null;
-        Book e = new Book();
-        e.setId(dto.getId());
-        e.setTitle(dto.getTitle());
-        e.setAuthor(dto.getAuthor());
-        e.setCategoryId(dto.getCategoryId());
-        e.setQuantity(dto.getQuantity());
-        e.setUnitCost(dto.getUnitCost());
-        e.setSellingPrice(dto.getSellingPrice());
-        return e;
-    }
+//
+//    public static Book toEntity(BookDTO dto) {
+//        if (dto == null) return null;
+//        Book e = new Book();
+//        e.setId(dto.getId());
+//        e.setTitle(dto.getTitle());
+//        e.setAuthor(dto.getAuthor());
+//        e.setCategoryId(dto.getCategoryId());
+//        e.setQuantity(dto.getQuantity());
+//        e.setUnitCost(dto.getUnitCost());
+//        e.setSellingPrice(dto.getSellingPrice());
+//        return e;
+//    }
 }
