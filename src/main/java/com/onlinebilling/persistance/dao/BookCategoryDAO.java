@@ -83,7 +83,7 @@ public class BookCategoryDAO {
                 chk.setInt(2, id);
                 try (ResultSet rs = chk.executeQuery()) {
                     if (rs.next()) {
-                        throw new ValidationException("Duplicate category name", "A category with this name already exists.");
+                        throw new ValidationException("Duplicated category name", "A category with this name already exists.");
                     }
                 }
             }

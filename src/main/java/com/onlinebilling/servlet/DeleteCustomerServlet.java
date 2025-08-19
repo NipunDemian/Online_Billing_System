@@ -39,6 +39,10 @@ public class DeleteCustomerServlet extends HttpServlet {
         }
 
         customerDAO.softDeleteCustomer(accountNumber, deletedBy);
+        // Set toast on redirect
+        HttpSession s = req.getSession(true);
+        s.setAttribute("toastType", "warning");
+        s.setAttribute("toastMessage", "Customer deleted.");
         resp.sendRedirect(req.getContextPath() + "/Customer");
     }
 }
