@@ -36,6 +36,7 @@
                 <h3>Book Categories</h3>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addModal">+ New Book Category</button>
             </div>
+            <%@ include file="includes/toast.jspf" %>
 
             <%
                 String error = (String) request.getAttribute("error");

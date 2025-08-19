@@ -41,6 +41,7 @@
                 <h3>Users</h3>
                 <a href="<%= request.getContextPath() %>/User?action=new" class="btn btn-primary">+ New User</a>
             </div>
+            <%@ include file="includes/toast.jspf" %>
 
             <table class="table table-striped table-hover bg-white shadow-sm">
                 <thead class="table-light">

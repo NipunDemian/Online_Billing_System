@@ -55,6 +55,9 @@ public class BookCategoryServlet extends HttpServlet {
                     }
                 }
                 categoryService.addCategory(name.trim(), createdBy);
+                HttpSession s = req.getSession(true);
+                s.setAttribute("toastType", "success");
+                s.setAttribute("toastMessage", "Category added successfully.");
                 resp.sendRedirect(req.getContextPath() + "/BookCategory");
                 return;
             } catch (Exception e) {
@@ -72,6 +75,9 @@ public class BookCategoryServlet extends HttpServlet {
             try {
                 int id = Integer.parseInt(idStr);
                 categoryService.updateCategory(id, name);
+                HttpSession s = req.getSession(true);
+                s.setAttribute("toastType", "info");
+                s.setAttribute("toastMessage", "Category updated.");
                 resp.sendRedirect(req.getContextPath() + "/BookCategory");
                 return;
             } catch (Exception e) {
@@ -87,6 +93,9 @@ public class BookCategoryServlet extends HttpServlet {
             try {
                 int id = Integer.parseInt(idStr);
                 categoryService.deleteCategory(id);
+                HttpSession s = req.getSession(true);
+                s.setAttribute("toastType", "warning");
+                s.setAttribute("toastMessage", "Category deleted.");
                 resp.sendRedirect(req.getContextPath() + "/BookCategory");
                 return;
             } catch (Exception e) {
