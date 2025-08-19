@@ -27,6 +27,75 @@ public class CustomerDAO {
     }
 
     /**
+     * Updates an existing customer (by account_number). Performs uniqueness checks for telephone and email
+     * excluding the same account.
+     *
+     * @param customer the customer with updated fields; must include accountNumber
+     */
+    public void updateCustomer(Customer customer) {
+        if (customer == null || customer.getAccountNumber() == null || customer.getAccountNumber().trim().isEmpty()) {
+            throw new IllegalArgumentException("Customer and account number are required for update");
+        }
+
+        String accNo = customer.getAccountNumber();
+
+        String checkTelSql = "SELECT 1 FROM customers WHERE telephone = ? AND account_number <> ? AND (IsDeleted = 0 OR IsDeleted IS NULL)";
+        String checkEmailSql = "SELECT 1 FROM customers WHERE email = ? AND account_number <> ? AND (IsDeleted = 0 OR IsDeleted IS NULL)";
+        String sql = "UPDATE customers SET name = ?, address = ?, telephone = ?, email = ?, units_consumed = ? WHERE account_number = ? AND (IsDeleted = 0 OR IsDeleted IS NULL)";
+
+        try (Connection connection = DBConnectionManager.getInstance().getConnection()) {
+            // Uniqueness check: telephone
+            try (PreparedStatement checkTel = connection.prepareStatement(checkTelSql)) {
+                checkTel.setString(1, customer.getTelephone());
+                checkTel.setString(2, accNo);
+                try (ResultSet rs = checkTel.executeQuery()) {
+                    if (rs.next()) {
+                        throw new ValidationException("Duplicate telephone", "Another customer already uses this contact number.");
+                    }
+                }
+            }
+
+            // Uniqueness check: email
+            try (PreparedStatement checkEmail = connection.prepareStatement(checkEmailSql)) {
+                checkEmail.setString(1, customer.getEmail());
+                checkEmail.setString(2, accNo);
+                try (ResultSet rs = checkEmail.executeQuery()) {
+                    if (rs.next()) {
+                        throw new ValidationException("Duplicate email", "Another customer already uses this email address.");
+                    }
+                }
+            }
+
+            // Perform update
+            try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                ps.setString(1, customer.getName());
+                ps.setString(2, customer.getAddress());
+                ps.setString(3, customer.getTelephone());
+                ps.setString(4, customer.getEmail());
+                ps.setInt(5, customer.getUnitsConsumed());
+                ps.setString(6, accNo);
+
+                int affected = ps.executeUpdate();
+                if (affected == 0) {
+                    throw new DataAccessException("Updating customer failed or customer not found.");
+                }
+            }
+        } catch (SQLException e) {
+            // DB-enforced uniqueness fallback
+            if ("23000".equals(e.getSQLState()) && e.getMessage() != null && e.getMessage().contains("Duplicate entry")) {
+                String msg = e.getMessage();
+                if (msg.contains("telephone")) {
+                    throw new ValidationException("Duplicate telephone", "Another customer already uses this contact number.");
+                } else if (msg.contains("email")) {
+                    throw new ValidationException("Duplicate email", "Another customer already uses this email address.");
+                }
+                throw new ValidationException("Duplicate value", "Duplicate value for a unique field.");
+            }
+            throw new DataAccessException("Error updating customer in database", e);
+        }
+    }
+
+    /**
      * Find a customer by telephone or email (case-insensitive for email).
      * Returns the first match if multiple exist.
      */

@@ -71,7 +71,7 @@ public class BookServlet extends HttpServlet {
                 // success toast across redirect
                 if (session == null) session = req.getSession(true);
                 session.setAttribute("toastType", "success");
-                session.setAttribute("toastMessage", "Book added successfully.");
+                session.setAttribute("toastMessage", "Book Stock added successfully.");
                 resp.sendRedirect(req.getContextPath() + "/Books");
                 return;
             } catch (Exception e) {

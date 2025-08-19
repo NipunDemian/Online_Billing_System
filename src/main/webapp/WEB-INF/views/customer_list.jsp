@@ -31,6 +31,7 @@
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h3>Customer List</h3>
             </div>
+            <%@ include file="includes/toast.jspf" %>
             <table class="table table-striped table-hover bg-white shadow-sm">
                 <thead class="table-light">
                 <tr>

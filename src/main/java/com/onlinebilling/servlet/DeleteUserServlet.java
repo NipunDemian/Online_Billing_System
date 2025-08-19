@@ -43,7 +43,10 @@ public class DeleteUserServlet extends HttpServlet {
         } catch (Exception ignored) {
             // Optionally set a flash/error attribute mechanism if available
         }
-
+        // Set toast on redirect
+        HttpSession s = req.getSession(true);
+        s.setAttribute("toastType", "warning");
+        s.setAttribute("toastMessage", "User deleted.");
         resp.sendRedirect(req.getContextPath() + "/User");
     }
 }
